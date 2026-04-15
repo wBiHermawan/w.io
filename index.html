@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Human ❤️</title>
+    <style>
+        :root {
+            --pink: #ff4d6d;
+            --soft-pink: #ffccd5;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fff0f3;
+            overflow-x: hidden;
+            text-align: center;
+            color: #590d22;
+        }
+
+        /* Container Utama */
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Animasi Foto */
+        .photo-frame {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 5px solid var(--pink);
+            overflow: hidden;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Card System */
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 77, 109, 0.2);
+            max-width: 400px;
+            width: 90%;
+            display: none;
+        }
+
+        .active { display: block; animation: fadeIn 0.5s; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        button {
+            background: var(--pink);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 10px;
+            transition: 0.3s;
+        }
+
+        button:hover { transform: scale(1.1); background: #ff758f; }
+
+        /* Slider Area */
+        .slider-container {
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        input[type=range] {
+            width: 80%;
+            accent-color: var(--pink);
+        }
+
+        /* Bunga Berterbangan */
+        .flower {
+            position: fixed;
+            top: -50px;
+            font-size: 24px;
+            pointer-events: none;
+            z-index: 9999;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="photo-frame">
+            <img src="fto/WhatsApp Image 2026-04-15 at 16.07.21.jpeg" alt="Kamu">
+        </div>
+
+        <div id="step1" class="card active">
+            <h2>Hai Cantik/Ganteng! ✨</h2>
+            <p>Capek nggak hari ini? Capek ya mikirin aku terus?</p>
+            <button onclick="nextStep(2)">Dih, pede banget</button>
+            <button onclick="nextStep(2)">Emang bener sih...</button>
+        </div>
+
+        <div id="step2" class="card">
+            <h2>Eits, Valentine ini mau kasih aku apa? 🎁</h2>
+            <button onclick="alert('Makasih! Tapi aku maunya kamu :v'); nextStep(3)">Transfer 1 Miliar</button>
+            <button onclick="alert('Kenyang deh dapet cinta doang'); nextStep(3)">Cinta yang tulus</button>
+            <button onclick="alert('Otw ke pelaminan!'); nextStep(3)">Tiket Umroh bareng</button>
+        </div>
+
+        <div id="step3" class="card">
+            <h2>Terus kita ngedate di mana? 📍</h2>
+            <p id="moveText">Coba klik "Ke KUA" kalau berani!</p>
+            <button id="btnNo" onmouseover="moveBtn()" style="position: relative;">Ke KUA</button>
+            <button onclick="nextStep(4)">Makan Seblak aja</button>
+        </div>
+
+        <div id="step4" class="card">
+            <h2>Seberapa sayang kamu sama aku? ❤️</h2>
+            <p>Geser sampe 1000% buat lihat keajaiban!</p>
+            <div class="slider-container">
+                <input type="range" id="loveSlider" min="0" max="1000" value="0" oninput="updateSlider(this.value)">
+                <h1 id="loveValue">0%</h1>
+            </div>
+            <p id="finalMsg" style="display:none;">I LOVE YOU MORE! 🌹✨</p>
+        </div>
+    </div>
+
+    <script>
+        function nextStep(step) {
+            document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+            document.getElementById('step' + step).classList.add('active');
+        }
+
+        // Fungsi tombol ngeselin (kabur-kaburan)
+        function moveBtn() {
+            const btn = document.getElementById('btnNo');
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 100);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+            document.getElementById('moveText').innerText = "Ciee gak bisa diklik ya? HAHA";
+        }
+
+        // Slider & Bunga Berterbangan
+        function updateSlider(val) {
+            document.getElementById('loveValue').innerText = val + "%";
+            
+            // Semakin tinggi slider, semakin banyak bunga
+            if (val > 10) {
+                createFlower();
+            }
+
+            if (val == 1000) {
+                document.getElementById('finalMsg').style.display = 'block';
+                // Hujan bunga masif
+                setInterval(createFlower, 50);
+            }
+        }
+
+        function createFlower() {
+            const flowers = ['🌸', '🌹', '🌺', '🌻', '🌷', '💖'];
+            const flower = document.createElement('div');
+            flower.className = 'flower';
+            flower.innerText = flowers[Math.floor(Math.random() * flowers.length)];
+            flower.style.left = Math.random() * 100 + 'vw';
+            flower.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(flower);
+
+            // Hapus elemen setelah jatuh agar tidak berat
+            setTimeout(() => {
+                flower.remove();
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
